@@ -38,7 +38,8 @@ const state = {
   badgeHidden: false,
   forYouOrder: null,
   forYouUserAt: 0,
-  searchInsertFraction: 0.5
+  searchInsertFraction: 0.5,
+  topicCache: {}
 };
 
 const grid = document.getElementById("grid");
@@ -50,7 +51,8 @@ const emptyText = document.getElementById("empty-text");
 const emptyLink = document.getElementById("empty-link");
 const liveBanner = document.getElementById("live-banner");
 const viewToggle = document.getElementById("view-toggle");
-const layoutToggle = document.getElementById("layout-toggle");
+const colsSwitch = document.querySelector(".cols-switch");
+const findPreviewBtn = document.getElementById("find-preview");
 const previewForm = document.getElementById("preview-form");
 const previewInput = document.getElementById("video-url");
 const clearBtn = document.getElementById("clear-btn");
@@ -420,10 +422,14 @@ function localVideos() {
   const query = state.query.trim().toLowerCase();
 
   return state.order.filter((video) => {
-    if (state.activeCategory !== "All") {
-      if (video.isUser || video.category !== state.activeCategory) return false;
+    if (
+      state.activeCategory !== "All"
+      && !video.isUser
+      && video.category !== state.activeCategory
+    ) {
+      return false;
     }
-    if (!query) return true;
+    if (!query || video.isUser) return true;
     return (video.title || "").toLowerCase().includes(query)
       || (video.author || "").toLowerCase().includes(query);
   });
@@ -431,9 +437,14 @@ function localVideos() {
 
 function placeUserVideo(list) {
   const user = state.userVideo;
-  if (!user) return list;
+  const results = list.filter(
+    (video) => !video.isUser && video.id !== user.id
+  );
+  if (!user) return results;
 
-  const results = list.filter((video) => !video.isUser);
+  // Keep the feed the same size as it would be without a preview: the pasted
+  // video takes the place of one result instead of adding a stray card.
+  if (results.length) results.pop();
   const at = Math.round(state.searchInsertFraction * results.length);
   results.splice(at, 0, user);
   return results;
@@ -441,11 +452,18 @@ function placeUserVideo(list) {
 
 function visibleVideos() {
   const live = state.live;
-  const searching = Boolean(state.query.trim());
-  if (!searching) return localVideos();
-
-  if (live && live.query === state.query && !live.loading && !live.error) {
+  if (
+    live
+    && !live.loading
+    && !live.error
+    && live.label === state.activeCategory
+    && live.query === state.query
+  ) {
     return placeUserVideo(live.videos);
+  }
+
+  if (state.activeCategory === "All" && !state.query.trim()) {
+    return localVideos();
   }
   return placeUserVideo(localVideos());
 }
@@ -470,33 +488,41 @@ function renderLiveBanner() {
 
   liveBanner.hidden = false;
   const query = escapeHtml(live.query);
+  const label = escapeHtml(live.label || "");
+  const isTopic = live.mode === "topic";
+  const mixed = state.userVideo ? " — your preview is mixed in" : "";
+  const liveCount = placeUserVideo(live.videos).filter((video) => !video.isUser).length;
 
   if (live.loading) {
     liveBanner.innerHTML = `
       <span class="icon is-spinning">progress_activity</span>
-      <span>Searching all of YouTube for <strong>${query}</strong>…</span>`;
+      <span>Loading <strong>${isTopic ? label : `“${query}”`}</strong> videos from YouTube…</span>`;
     return;
   }
 
   if (live.error) {
     liveBanner.innerHTML = `
       <span class="icon">cloud_off</span>
-      <span>Couldn't reach live YouTube search. Showing matches from this page.</span>
+      <span>Couldn't load live videos ${isTopic ? `for <strong>${label}</strong>` : `for <strong>“${query}”</strong>`}. Showing matches from this page.</span>
+      ${isTopic ? '<button class="banner-btn" type="button" data-retry-topic>Try again</button>' : ""}
       <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`;
     return;
   }
 
-  liveBanner.innerHTML = `
-    <span class="icon">public</span>
-    <span><strong>${live.videos.length}</strong> live results from YouTube for <strong>${query}</strong>${
-      state.userVideo ? " — your preview is mixed in" : ""
-    }</span>
-    <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`;
+  liveBanner.innerHTML = isTopic
+    ? `
+      <span class="icon">public</span>
+      <span><strong>${liveCount}</strong> <strong>${label}</strong> videos from YouTube, shuffled${mixed}</span>
+      <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`
+    : `
+      <span class="icon">public</span>
+      <span><strong>${liveCount}</strong> live results from YouTube for <strong>${query}</strong>${mixed}</span>
+      <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`;
 }
 
 function renderGrid() {
   const videos = visibleVideos();
-  const loading = Boolean(state.live && state.live.loading && state.query);
+  const loading = Boolean(state.live && state.live.loading);
   const useSkeletons = loading && videos.length === 0;
 
   grid.innerHTML = useSkeletons
@@ -563,6 +589,7 @@ function forYouVideos() {
 
   const user = state.order.find((video) => video.isUser && !video.loading);
   if (user) {
+    if (list.length) list.pop();
     list.splice(Math.min(state.forYouUserAt, list.length), 0, user);
   }
   return list;
@@ -631,11 +658,25 @@ function findVideo(id) {
     || null;
 }
 
+let flashTimer = null;
+
 function scrollToUserCard() {
-  const card = document.querySelector(".card.is-user");
-  if (!card) return;
+  const card = [...document.querySelectorAll(".card.is-user")]
+    .find((element) => element.offsetParent !== null);
+  if (!card) {
+    if (state.userVideo) toast("Your video isn't on this page right now.");
+    return;
+  }
+
+  const wrap = card.closest(".card-wrap") || card;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  wrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+
+  wrap.classList.remove("is-flash");
+  void wrap.offsetWidth;
+  wrap.classList.add("is-flash");
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => wrap.classList.remove("is-flash"), 2200);
 }
 
 /* ---------- live YouTube search (Piped mirrors) ---------- */
@@ -684,35 +725,165 @@ function toLiveVideo(item) {
   };
 }
 
-async function fetchYouTubeSearch(query) {
+async function fetchYouTubeSearch(query, limit = 20) {
   const data = await pipedRequest(`/search?q=${encodeURIComponent(query)}&filter=videos`);
   if (!data) return null;
-  return (data.items || []).map(toLiveVideo).filter(Boolean).slice(0, 20);
+  return (data.items || []).map(toLiveVideo).filter(Boolean).slice(0, limit);
 }
 
 async function runLiveSearch(query) {
   const token = state.liveToken + 1;
   state.liveToken = token;
-  state.live = { query, videos: [], loading: true, error: false };
+  state.live = {
+    mode: "query",
+    label: "All",
+    query,
+    videos: [],
+    loading: true,
+    error: false
+  };
   if (state.view !== "home") setView("home");
   renderLiveBanner();
   renderGrid();
 
-  const videos = await fetchYouTubeSearch(query);
+  const videos = await fetchYouTubeSearch(query, 20);
   if (token !== state.liveToken || state.query !== query) return;
 
   if (!videos) {
-    state.live = { query, videos: [], loading: false, error: true };
+    state.live = {
+      mode: "query",
+      label: "All",
+      query,
+      videos: [],
+      loading: false,
+      error: true
+    };
     renderLiveBanner();
     renderGrid();
     toast("Live YouTube search is unavailable. Try again later.");
     return;
   }
 
-  state.live = { query, videos, loading: false, error: false };
+  state.live = {
+    mode: "query",
+    label: "All",
+    query,
+    videos: shuffle(videos),
+    loading: false,
+    error: false
+  };
   renderLiveBanner();
   renderGrid();
   if (!videos.length) toast(`YouTube returned no videos for “${query}”.`);
+}
+
+/* ---------- topic feeds ---------- */
+
+const TOPIC_QUERIES = {
+  Gaming: "gaming 2026",
+  Music: "new music 2026",
+  Commentary: "video essay",
+  Tech: "tech review 2026",
+  Science: "science documentary",
+  Comedy: "comedy sketch",
+  Sports: "sports highlights 2026",
+  Food: "cooking recipe"
+};
+
+function categoryVideos(category) {
+  return state.order.filter(
+    (video) => !video.isUser && !video.loading && video.category === category
+  );
+}
+
+function mergeUnique(first, second) {
+  const seen = new Set();
+  const out = [];
+  [...first, ...second].forEach((video) => {
+    if (!video || seen.has(video.id)) return;
+    seen.add(video.id);
+    out.push(video);
+  });
+  return out;
+}
+
+async function activateCategory(category) {
+  state.activeCategory = category;
+  state.query = "";
+  searchInput.value = "";
+  state.liveToken += 1;
+  state.live = null;
+  state.searchInsertFraction = Math.random();
+  renderChips();
+
+  if (state.view !== "home") {
+    setView("home");
+  } else {
+    renderGrid();
+  }
+
+  if (category === "All") {
+    renderLiveBanner();
+    return;
+  }
+
+  const token = state.liveToken;
+  const cached = state.topicCache[category];
+
+  if (cached) {
+    state.live = {
+      mode: "topic",
+      label: category,
+      query: "",
+      videos: shuffle(mergeUnique(categoryVideos(category), cached)),
+      loading: false,
+      error: false
+    };
+    renderLiveBanner();
+    renderGrid();
+    return;
+  }
+
+  // Show this page's videos for the topic right away, then top them up live.
+  state.live = {
+    mode: "topic",
+    label: category,
+    query: "",
+    videos: shuffle(categoryVideos(category)),
+    loading: true,
+    error: false
+  };
+  renderLiveBanner();
+  renderGrid();
+
+  const results = await fetchYouTubeSearch(TOPIC_QUERIES[category] || category, 24);
+  if (token !== state.liveToken || state.activeCategory !== category) return;
+
+  if (!results) {
+    state.live = {
+      mode: "topic",
+      label: category,
+      query: "",
+      videos: [],
+      loading: false,
+      error: true
+    };
+    renderLiveBanner();
+    renderGrid();
+    return;
+  }
+
+  state.topicCache[category] = results;
+  state.live = {
+    mode: "topic",
+    label: category,
+    query: "",
+    videos: shuffle(mergeUnique(categoryVideos(category), results)),
+    loading: false,
+    error: false
+  };
+  renderLiveBanner();
+  renderGrid();
 }
 
 /* ---------- metadata ---------- */
@@ -953,12 +1124,16 @@ function loadUserVideo(id) {
   state.activeCategory = "All";
 
   state.order = shuffle(VIDEOS.filter((item) => item.id !== id));
+  // Keep the homepage the same length it had before the preview, so the pasted
+  // video takes a slot instead of leaving an extra card at the bottom.
+  if (state.order.length + 1 > VIDEOS.length) state.order.pop();
   const insertAt = Math.floor(Math.random() * (state.order.length + 1));
   state.order.splice(insertAt, 0, video);
   state.forYouOrder = null;
 
   renderFeed();
   clearBtn.hidden = false;
+  updateFindButton();
   previewInput.blur();
   toast("Your video was added to a random spot.");
   setTimeout(scrollToUserCard, 120);
@@ -1002,6 +1177,7 @@ clearBtn.addEventListener("click", () => {
   state.metaToken += 1;
   state.userVideo = null;
   clearBtn.hidden = true;
+  updateFindButton();
   previewInput.value = "";
   state.order = shuffle(VIDEOS);
   state.forYouOrder = null;
@@ -1012,6 +1188,16 @@ clearBtn.addEventListener("click", () => {
 shuffleBtn.addEventListener("click", () => {
   state.order = shuffle(state.order);
   state.forYouOrder = null;
+  state.searchInsertFraction = Math.random();
+
+  if (state.live && !state.live.loading && !state.live.error && state.live.videos.length) {
+    state.live = { ...state.live, videos: shuffle(state.live.videos) };
+    renderLiveBanner();
+    renderGrid();
+    toast("Shuffled these results.");
+    return;
+  }
+
   if (state.view === "sections") {
     renderSections();
     toast("Shuffled every section.");
@@ -1040,22 +1226,23 @@ chips.addEventListener("click", (event) => {
   const chip = event.target.closest(".chip");
   if (!chip) return;
 
-  state.activeCategory = chip.dataset.category;
-  clearSearch();
-  renderChips();
+  const category = chip.dataset.category;
 
   if (state.view === "sections") {
-    scrollToShelf(state.activeCategory);
-  } else {
-    renderGrid();
+    state.activeCategory = category;
+    renderChips();
+    scrollToShelf(category);
+    return;
   }
+
+  activateCategory(category);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 sections.addEventListener("click", (event) => {
   const button = event.target.closest("[data-open-category]");
   if (!button) return;
-  state.activeCategory = button.dataset.openCategory;
-  setView("home");
+  activateCategory(button.dataset.openCategory);
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
@@ -1099,8 +1286,18 @@ searchInput.addEventListener("keydown", (event) => {
 });
 
 liveBanner.addEventListener("click", (event) => {
+  if (event.target.closest("[data-retry-topic]")) {
+    const category = state.activeCategory;
+    delete state.topicCache[category];
+    activateCategory(category);
+    return;
+  }
+
   if (!event.target.closest("[data-clear-live]")) return;
+
+  state.activeCategory = "All";
   clearSearch();
+  renderChips();
   renderLiveBanner();
   renderGrid();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1110,13 +1307,29 @@ viewToggle.addEventListener("click", () => {
   setView(state.view === "sections" ? "home" : "sections");
 });
 
-layoutToggle.addEventListener("click", () => {
-  const compact = !document.body.classList.contains("layout-compact");
-  document.body.classList.toggle("layout-compact", compact);
-  writePref("ytp:layout", compact ? "compact" : "comfortable");
-  updateLayoutButton();
-  toast(compact ? "Compact grid: more videos per row." : "Comfortable grid: bigger thumbnails.");
-});
+function applyCols(cols) {
+  const value = [3, 4, 5].includes(cols) ? cols : 3;
+  ["layout-3", "layout-4", "layout-5"].forEach((name) => {
+    document.body.classList.remove(name);
+  });
+  document.body.classList.add(`layout-${value}`);
+  colsSwitch.querySelectorAll(".cols-btn").forEach((button) => {
+    const active = Number(button.dataset.cols) === value;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  writePref("ytp:cols", String(value));
+}
+
+if (colsSwitch) {
+  colsSwitch.addEventListener("click", (event) => {
+    const button = event.target.closest(".cols-btn");
+    if (!button) return;
+    const cols = Number(button.dataset.cols);
+    applyCols(cols);
+    toast(`${cols} videos per row.`);
+  });
+}
 
 function setView(view) {
   state.view = view === "sections" ? "sections" : "home";
@@ -1124,14 +1337,13 @@ function setView(view) {
   applyView();
 }
 
-function updateLayoutButton() {
-  const compact = document.body.classList.contains("layout-compact");
-  layoutToggle.classList.toggle("is-active", compact);
-  layoutToggle.setAttribute("aria-pressed", compact ? "true" : "false");
-  layoutToggle.title = compact ? "Comfortable grid" : "Compact grid";
-  layoutToggle.setAttribute("aria-label", layoutToggle.title);
-  layoutToggle.querySelector(".icon").textContent = compact ? "view_comfy" : "view_module";
+function updateFindButton() {
+  findPreviewBtn.hidden = !state.userVideo;
 }
+
+findPreviewBtn.addEventListener("click", () => {
+  scrollToUserCard();
+});
 
 document.addEventListener("click", (event) => {
   const dismiss = event.target.closest("[data-hide-badge]");
@@ -1147,13 +1359,7 @@ document.addEventListener("click", (event) => {
   const categoryLink = event.target.closest("[data-category-link]");
   if (categoryLink) {
     event.preventDefault();
-    state.activeCategory = categoryLink.dataset.categoryLink;
-    state.query = "";
-    state.live = null;
-    state.liveToken += 1;
-    searchInput.value = "";
-    renderChips();
-    setView("home");
+    activateCategory(categoryLink.dataset.categoryLink);
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
@@ -1415,16 +1621,14 @@ function renderSidebarSubs() {
     </a>`).join("");
 }
 
-if (readPref("ytp:layout", "comfortable") === "compact") {
-  document.body.classList.add("layout-compact");
-}
+applyCols(Number(readPref("ytp:cols", "3")));
 if (readPref("ytp:view", "home") === "sections") {
   state.view = "sections";
 }
 
 renderSidebarSubs();
 paintStaticAvatars();
-updateLayoutButton();
+updateFindButton();
 
 if (!VIDEOS.length) {
   emptyTitle.textContent = "Catalog failed to load";

@@ -85,6 +85,12 @@
     <span>Preview your video</span>
   </button>
 
+  <button class="find-preview" id="find-preview" type="button" hidden
+    title="Jump to your previewed video" aria-label="Jump to your previewed video">
+    <span class="icon">my_location</span>
+    <span class="find-preview-label">Your video</span>
+  </button>
+
   <div class="page">
     <aside class="sidebar" aria-label="Guide">
       <nav class="side-scroll">
@@ -224,11 +230,13 @@
       <div class="feed-head">
         <div class="chips" id="chips" role="tablist" aria-label="Topics"></div>
         <div class="view-tools" role="group" aria-label="Feed layout">
+          <div class="cols-switch" role="group" aria-label="Videos per row">
+            <button class="cols-btn" type="button" data-cols="3" aria-pressed="true" title="3 videos per row">3</button>
+            <button class="cols-btn" type="button" data-cols="4" aria-pressed="false" title="4 videos per row">4</button>
+            <button class="cols-btn" type="button" data-cols="5" aria-pressed="false" title="5 videos per row">5</button>
+          </div>
           <button class="tool-btn" id="view-toggle" type="button" aria-pressed="false" title="Show category sections" aria-label="Show category sections">
             <span class="icon">view_agenda</span>
-          </button>
-          <button class="tool-btn" id="layout-toggle" type="button" aria-pressed="false" title="Compact grid" aria-label="Compact grid">
-            <span class="icon">view_comfy</span>
           </button>
         </div>
       </div>

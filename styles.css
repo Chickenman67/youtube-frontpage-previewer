@@ -20,8 +20,12 @@
   --cols: 3;
 }
 
-body.layout-compact {
+body.layout-4 {
   --cols: 4;
+}
+
+body.layout-5 {
+  --cols: 5;
 }
 
 * {
@@ -500,6 +504,38 @@ body.bar-hidden .show-bar {
   display: flex;
 }
 
+.find-preview {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border-radius: 22px;
+  background: var(--red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.find-preview:hover {
+  background: #ff2f2f;
+  transform: translateY(-1px);
+}
+
+.find-preview .icon {
+  font-size: 21px;
+}
+
+body.modal-open .find-preview {
+  display: none;
+}
+
 /* Sidebar */
 
 .page {
@@ -741,6 +777,37 @@ body.bar-hidden .show-bar {
   color: var(--text);
 }
 
+.cols-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+  padding: 2px;
+  border-radius: 18px;
+  background: var(--bg-hover);
+}
+
+.cols-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.cols-btn:hover {
+  background: var(--bg-active);
+  color: var(--text);
+}
+
+.cols-btn.is-active {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+
 .chip {
   flex: 0 0 auto;
   height: 32px;
@@ -910,6 +977,10 @@ body.badge-hidden .card.is-user .thumb {
 
 .card.is-user .thumb {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.card-wrap.is-flash .thumb {
+  box-shadow: 0 0 0 3px var(--red), 0 0 24px rgba(255, 0, 0, 0.35);
 }
 
 .card-meta {
@@ -1656,14 +1727,6 @@ body.badge-hidden .card.is-user .thumb {
 /* Responsive layout */
 
 @media (min-width: 1600px) {
-  :root {
-    --cols: 4;
-  }
-
-  body.layout-compact {
-    --cols: 5;
-  }
-
   .shelf-row {
     grid-auto-columns: 360px;
   }
@@ -1680,10 +1743,6 @@ body.badge-hidden .card.is-user .thumb {
 }
 
 @media (max-width: 1199px) {
-  body.layout-compact {
-    --cols: 3;
-  }
-
   .shelf-row {
     grid-auto-columns: 300px;
   }
@@ -1736,11 +1795,12 @@ body.badge-hidden .card.is-user .thumb {
 
 @media (max-width: 899px) {
   :root,
-  body.layout-compact {
+  body.layout-4,
+  body.layout-5 {
     --cols: 2;
   }
 
-  #layout-toggle {
+  .cols-switch {
     display: none;
   }
 
@@ -1762,6 +1822,14 @@ body.badge-hidden .card.is-user .thumb {
 @media (max-width: 791px) {
   .mini-rail {
     display: none;
+  }
+
+  .find-preview {
+    right: 16px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    height: 40px;
+    padding: 0 14px 0 10px;
+    font-size: 13px;
   }
 
   .bottom-nav {
@@ -1985,7 +2053,8 @@ body.badge-hidden .card.is-user .thumb {
 
 @media (max-width: 559px) {
   :root,
-  body.layout-compact {
+  body.layout-4,
+  body.layout-5 {
     --cols: 1;
   }
 
@@ -1995,6 +2064,14 @@ body.badge-hidden .card.is-user .thumb {
 
   .chips {
     gap: 8px;
+  }
+
+  .find-preview {
+    padding: 0 12px;
+  }
+
+  .find-preview-label {
+    display: none;
   }
 
   .empty-state {

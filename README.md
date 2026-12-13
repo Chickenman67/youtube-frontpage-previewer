@@ -11,11 +11,13 @@ No backend. No build step. No API keys. Just open the page and paste a link.
 ## What it does
 
 - Recreates the YouTube desktop homepage: masthead, search, sidebar, topic chips, video grid, and a responsive mobile layout.
-- Uses the modern **3-column** home feed by default, with a compact 4–5 column layout one click away.
+- Uses the modern **3-column** home feed by default, with a **3 / 4 / 5 columns per row** picker in the feed header.
 - Has two feed views: the classic **grid** (filtered by topic chips) and **Sections**, where each category (Gaming, Music, Commentary, Tech, Science, Comedy, Sports, Food) gets its own shelf.
 - Puts your pasted public/unlisted video into the grid at a **random position**.
 - Fills the rest of the page with recent, real YouTube videos and their channel profile pictures.
 - Shuffles the whole feed on load and on demand, so the page looks different every refresh.
+- Puts your video inside topic feeds and live search results as well, replacing one result so the feed never grows an extra card.
+- Adds a floating **Your video** button that scrolls back to your preview and flashes it whenever you lose track of it.
 - Loads your video's real title, channel, thumbnail, and duration when possible.
 - Searches **all of YouTube** for any topic you type (live, client-side), keeping your pasted video mixed into the results.
 - Opens any card in a YouTube-style lightbox with the embedded player, up-next rail, and mock like/subscribe/share controls.
@@ -81,7 +83,9 @@ The script keeps a mix of the newest uploads and the most-watched recent videos,
 
 Type any topic in the search box and press Enter. The page first shows local matches, then fetches real results from YouTube through public [Piped](https://github.com/TeamPiped/Piped) API mirrors (CORS-enabled, no key). Results appear under a "live results" banner, and each card opens the normal lightbox player.
 
-If you've already pasted a preview video, it is mixed into the live results at a random spot, so you can see how it looks in a real search feed. Dismiss the "Your preview" badge to make it blend in completely.
+If you've already pasted a preview video, it is mixed into the live results at a random spot, so you can see how it looks in a real search feed. Dismiss the "Your preview" badge to make it blend in completely. Every search reshuffles the results, so the same topic looks different each time.
+
+Clicking a topic chip (Gaming, Music, Tech, …) loads that topic's live YouTube videos and tops them up with the curated local catalog, keeping your preview mixed in. The "Back to homepage" button restores the full shuffled homepage.
 
 Piped mirrors are community-run, so they can be temporarily down. When that happens the page says so and keeps showing local matches; the empty state also links to the same search on YouTube. The curated catalog still works with no network access to Piped at all.
 
@@ -108,7 +112,7 @@ Because there is no server or API key, this approach has limits:
 
 - **Catalog:** `videos.js` holds `topics`, `channels` (avatar map), `featured` (sidebar subscriptions), and `videos`. Regenerate it with `tools/update_videos.py`, or hand-edit entries. Each video needs `id`, `title`, `author`, `views`, `age`, `duration`, and `category`.
 - **Topics and sections:** edit `TOPICS` in `tools/update_videos.py` (search queries, keywords, labels) and re-run it. The chips and shelves are built from that data.
-- **Starting layout:** the page remembers your grid/compact and grid/sections choice in `localStorage`. Defaults are set in `app.js` (`ytp:layout`, `ytp:view`).
+- **Starting layout:** the page remembers your columns-per-row and grid/sections choice in `localStorage`. Defaults are set in `app.js` (`ytp:cols`, `ytp:view`).
 - **Branding:** replace `assets/youtube-logo.svg` if you want a different wordmark.
 - **Theme:** the color tokens live at the top of `styles.css`; the grid column count is the `--cols` variable.
 
