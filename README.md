@@ -2,7 +2,9 @@
 
 A **100% static** YouTube homepage clone that lets you paste a public or unlisted YouTube link and see that video dropped into a realistic, randomized front page.
 
-No backend. No build step. No API keys. Just open the page (or host it on GitHub Pages) and paste a link.
+No backend. No build step. No API keys. Just open the page and paste a link.
+
+**Live demo:** <https://chickenman67.github.io/youtube-frontpage-previewer/>
 
 ![Preview of the homepage](assets/preview.jpg)
 
