@@ -37,7 +37,8 @@ const state = {
   liveToken: 0,
   badgeHidden: false,
   forYouOrder: null,
-  forYouUserAt: 0
+  forYouUserAt: 0,
+  searchInsertFraction: 0.5
 };
 
 const grid = document.getElementById("grid");
@@ -428,12 +429,25 @@ function localVideos() {
   });
 }
 
+function placeUserVideo(list) {
+  const user = state.userVideo;
+  if (!user) return list;
+
+  const results = list.filter((video) => !video.isUser);
+  const at = Math.round(state.searchInsertFraction * results.length);
+  results.splice(at, 0, user);
+  return results;
+}
+
 function visibleVideos() {
   const live = state.live;
+  const searching = Boolean(state.query.trim());
+  if (!searching) return localVideos();
+
   if (live && live.query === state.query && !live.loading && !live.error) {
-    return live.videos;
+    return placeUserVideo(live.videos);
   }
-  return localVideos();
+  return placeUserVideo(localVideos());
 }
 
 function renderChips() {
@@ -474,7 +488,9 @@ function renderLiveBanner() {
 
   liveBanner.innerHTML = `
     <span class="icon">public</span>
-    <span><strong>${live.videos.length}</strong> live results from YouTube for <strong>${query}</strong></span>
+    <span><strong>${live.videos.length}</strong> live results from YouTube for <strong>${query}</strong>${
+      state.userVideo ? " — your preview is mixed in" : ""
+    }</span>
     <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`;
 }
 
@@ -1058,6 +1074,7 @@ searchForm.addEventListener("submit", (event) => {
 
   if (state.view !== "home") setView("home");
   state.activeCategory = "All";
+  state.searchInsertFraction = Math.random();
   renderChips();
   state.live = null;
   renderGrid();

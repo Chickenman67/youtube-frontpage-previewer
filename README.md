@@ -17,7 +17,7 @@ No backend. No build step. No API keys. Just open the page and paste a link.
 - Fills the rest of the page with recent, real YouTube videos and their channel profile pictures.
 - Shuffles the whole feed on load and on demand, so the page looks different every refresh.
 - Loads your video's real title, channel, thumbnail, and duration when possible.
-- Searches **all of YouTube** for any topic you type (live, client-side) and drops the results into the grid.
+- Searches **all of YouTube** for any topic you type (live, client-side), keeping your pasted video mixed into the results.
 - Opens any card in a YouTube-style lightbox with the embedded player, up-next rail, and mock like/subscribe/share controls.
 - Lets you dismiss the "Your preview" badge so your video looks like a normal part of the feed.
 - Thumbnails fall back gracefully, and missing/failed metadata still leaves a usable card.
@@ -80,6 +80,8 @@ The script keeps a mix of the newest uploads and the most-watched recent videos,
 ## Live topic search
 
 Type any topic in the search box and press Enter. The page first shows local matches, then fetches real results from YouTube through public [Piped](https://github.com/TeamPiped/Piped) API mirrors (CORS-enabled, no key). Results appear under a "live results" banner, and each card opens the normal lightbox player.
+
+If you've already pasted a preview video, it is mixed into the live results at a random spot, so you can see how it looks in a real search feed. Dismiss the "Your preview" badge to make it blend in completely.
 
 Piped mirrors are community-run, so they can be temporarily down. When that happens the page says so and keeps showing local matches; the empty state also links to the same search on YouTube. The curated catalog still works with no network access to Piped at all.
 
