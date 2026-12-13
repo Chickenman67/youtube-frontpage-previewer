@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="description" content="A static YouTube front-page previewer. Paste a public or unlisted YouTube link and see your video in a randomized YouTube-style homepage.">
+  <title>YouTube Frontpage Previewer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff0000'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="appbar" id="appbar">
+    <div class="previewbar" id="previewbar">
+      <div class="previewbar-brand" aria-hidden="true">
+        <span class="previewbar-mark"><span class="icon">play_arrow</span></span>
+        <span class="previewbar-title">Frontpage previewer</span>
+      </div>
+      <form class="preview-form" id="preview-form" novalidate>
+        <span class="icon preview-form-icon" aria-hidden="true">link</span>
+        <input
+          id="video-url"
+          class="preview-input"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Paste a YouTube link"
+          aria-label="YouTube video link, public or unlisted">
+        <button class="preview-submit" type="submit">Preview</button>
+      </form>
+      <div class="previewbar-actions">
+        <button class="icon-btn" id="shuffle-btn" type="button" title="Shuffle the homepage" aria-label="Shuffle the homepage">
+          <span class="icon">shuffle</span>
+        </button>
+        <button class="bar-btn" id="clear-btn" type="button" hidden>Remove</button>
+        <button class="icon-btn" id="hide-bar" type="button" title="Hide the preview bar" aria-label="Hide the preview bar">
+          <span class="icon">keyboard_arrow_up</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-start">
+        <button class="icon-btn menu-btn" type="button" aria-label="Guide" data-noop>
+          <span class="icon">menu</span>
+        </button>
+        <a class="logo" href="./" aria-label="YouTube home">
+          <img src="assets/youtube-logo.svg" alt="YouTube" width="90" height="20">
+        </a>
+      </div>
+
+      <div class="masthead-center">
+        <form class="search-form" id="search-form" role="search">
+          <input class="search-input" id="search-input" type="search" placeholder="Search" aria-label="Search this homepage preview" autocomplete="off">
+          <button class="search-btn" type="submit" aria-label="Search">
+            <span class="icon">search</span>
+          </button>
+        </form>
+        <button class="icon-btn mic-btn" type="button" aria-label="Search with your voice" data-noop>
+          <span class="icon">mic</span>
+        </button>
+      </div>
+
+      <div class="masthead-end">
+        <button class="create-btn" type="button" data-noop>
+          <span class="icon">add</span>
+          <span class="create-label">Create</span>
+        </button>
+        <button class="icon-btn bell-btn" type="button" aria-label="Notifications" data-noop>
+          <span class="icon">notifications</span>
+          <span class="bell-badge">9+</span>
+        </button>
+        <button class="avatar avatar-user" type="button" aria-label="Your account" data-noop>D</button>
+      </div>
+    </header>
+  </div>
+
+  <button class="show-bar" id="show-bar" type="button">
+    <span class="icon">add</span>
+    <span>Preview your video</span>
+  </button>
+
+  <div class="page">
+    <aside class="sidebar" aria-label="Guide">
+      <nav class="side-scroll">
+        <div class="side-section">
+          <a class="side-item is-active" href="./" aria-current="page">
+            <span class="icon fill">home</span><span class="side-label">Home</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon fill">smart_display</span><span class="side-label">Shorts</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">subscriptions</span><span class="side-label">Subscriptions</span>
+          </a>
+        </div>
+
+        <hr class="side-rule">
+
+        <div class="side-section">
+          <a class="side-item side-heading" href="#" data-nav>
+            <span class="side-label">You</span><span class="icon side-chevron">chevron_right</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">history</span><span class="side-label">History</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">playlist_play</span><span class="side-label">Playlists</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">video_library</span><span class="side-label">Your videos</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">schedule</span><span class="side-label">Watch later</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">thumb_up</span><span class="side-label">Liked videos</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">download</span><span class="side-label">Downloads</span>
+          </a>
+        </div>
+
+        <hr class="side-rule">
+
+        <div class="side-section">
+          <h3 class="side-title">Subscriptions</h3>
+          <a class="side-channel" href="#" data-nav>
+            <span class="avatar avatar-xs" data-avatar="Rick Astley"></span>
+            <span class="side-label">Rick Astley</span>
+          </a>
+          <a class="side-channel" href="#" data-nav>
+            <span class="avatar avatar-xs" data-avatar="Ed Sheeran"></span>
+            <span class="side-label">Ed Sheeran</span>
+          </a>
+          <a class="side-channel" href="#" data-nav>
+            <span class="avatar avatar-xs" data-avatar="TED"></span>
+            <span class="side-label">TED</span>
+          </a>
+          <a class="side-channel" href="#" data-nav>
+            <span class="avatar avatar-xs" data-avatar="Kurzgesagt – In a Nutshell"></span>
+            <span class="side-label">Kurzgesagt</span>
+          </a>
+          <a class="side-channel" href="#" data-nav>
+            <span class="avatar avatar-xs" data-avatar="Blender"></span>
+            <span class="side-label">Blender</span>
+          </a>
+          <a class="side-channel" href="#" data-nav>
+            <span class="avatar avatar-xs" data-avatar="Google for Developers"></span>
+            <span class="side-label">Google for Developers</span>
+          </a>
+        </div>
+
+        <hr class="side-rule">
+
+        <div class="side-section">
+          <h3 class="side-title">Explore</h3>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">local_fire_department</span><span class="side-label">Trending</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">music_note</span><span class="side-label">Music</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">sports_esports</span><span class="side-label">Gaming</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">newspaper</span><span class="side-label">News</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">emoji_events</span><span class="side-label">Sports</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">podcasts</span><span class="side-label">Podcasts</span>
+          </a>
+        </div>
+
+        <hr class="side-rule">
+
+        <div class="side-section">
+          <h3 class="side-title">More from YouTube</h3>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">play_circle</span><span class="side-label">YouTube Premium</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">music_note</span><span class="side-label">YouTube Music</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">child_care</span><span class="side-label">YouTube Kids</span>
+          </a>
+        </div>
+
+        <hr class="side-rule">
+
+        <div class="side-section">
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">settings</span><span class="side-label">Settings</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">flag</span><span class="side-label">Report history</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">help</span><span class="side-label">Help</span>
+          </a>
+          <a class="side-item" href="#" data-nav>
+            <span class="icon">feedback</span><span class="side-label">Send feedback</span>
+          </a>
+        </div>
+
+        <div class="side-footer">
+          <div class="footer-links">
+            <span>About</span><span>Press</span><span>Copyright</span>
+            <span>Contact us</span><span>Creators</span><span>Advertise</span>
+            <span>Developers</span>
+          </div>
+          <div class="footer-links">
+            <span>Terms</span><span>Privacy</span><span>Policy &amp; Safety</span>
+            <span>How YouTube works</span><span>Test new features</span>
+          </div>
+          <p class="footer-copy">© 2026 Frontpage Previewer</p>
+          <p class="footer-note">Unofficial static demo. Not affiliated with YouTube.</p>
+        </div>
+      </nav>
+    </aside>
+
+    <aside class="mini-rail" aria-label="Guide">
+      <a class="rail-item is-active" href="./" aria-current="page">
+        <span class="icon fill">home</span><span>Home</span>
+      </a>
+      <a class="rail-item" href="#" data-nav>
+        <span class="icon fill">smart_display</span><span>Shorts</span>
+      </a>
+      <a class="rail-item" href="#" data-nav>
+        <span class="icon">subscriptions</span><span>Subscriptions</span>
+      </a>
+      <a class="rail-item" href="#" data-nav>
+        <span class="icon">account_circle</span><span>You</span>
+      </a>
+    </aside>
+
+    <main class="content">
+      <div class="chips" id="chips" role="tablist" aria-label="Topics">
+        <button class="chip is-active" type="button" role="tab" aria-selected="true" data-category="All">All</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Music">Music</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Computer programming">Computer programming</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Animation">Animation</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Education">Education</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Animals">Animals</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty-state" id="empty-state" role="status" hidden>
+        <span class="icon">search_off</span>
+        <h2>No videos found</h2>
+        <p>Try a different search or pick another topic.</p>
+      </div>
+
+      <noscript>
+        <p class="noscript">This previewer needs JavaScript to randomize the homepage and load video details.</p>
+      </noscript>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a class="bn-item is-active" href="./">
+      <span class="icon fill">home</span><span>Home</span>
+    </a>
+    <button class="bn-item" type="button" data-noop>
+      <span class="icon fill">smart_display</span><span>Shorts</span>
+    </button>
+    <button class="bn-add" type="button" id="mobile-preview" aria-label="Preview your video">
+      <span class="icon">add</span>
+    </button>
+    <button class="bn-item" type="button" data-noop>
+      <span class="icon">subscriptions</span><span>Subscriptions</span>
+    </button>
+    <button class="bn-item" type="button" data-noop>
+      <span class="icon">account_circle</span><span>You</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lb-close" type="button" aria-label="Close video">
+        <span class="icon">close</span>
+      </button>
+
+      <div class="lb-layout">
+        <div class="lb-main">
+          <div class="player">
+            <button class="player-poster" id="player-poster" type="button" aria-label="Play video">
+              <span class="poster-media" id="poster-media">
+                <span class="thumb-fallback" aria-hidden="true"><span class="icon">play_arrow</span></span>
+              </span>
+              <span class="poster-scrim" aria-hidden="true"></span>
+              <span class="poster-play" aria-hidden="true"><span class="icon">play_arrow</span></span>
+            </button>
+          </div>
+
+          <h2 class="lb-title" id="lb-title"></h2>
+
+          <div class="lb-row">
+            <div class="lb-channel">
+              <span class="avatar avatar-lg" id="lb-avatar"></span>
+              <div class="lb-channel-text">
+                <div class="lb-author" id="lb-author"></div>
+                <div class="lb-subs" id="lb-subs"></div>
+              </div>
+            </div>
+            <div class="lb-actions">
+              <button class="subscribe-btn" id="lb-subscribe" type="button">Subscribe</button>
+              <div class="action-group">
+                <button class="action-btn" id="lb-like" type="button" aria-pressed="false">
+                  <span class="icon">thumb_up</span><span id="lb-like-count">Like</span>
+                </button>
+                <span class="action-sep" aria-hidden="true"></span>
+                <button class="action-icon" id="lb-dislike" type="button" aria-label="Dislike" aria-pressed="false">
+                  <span class="icon">thumb_down</span>
+                </button>
+              </div>
+              <button class="action-btn share-btn" id="lb-share" type="button">
+                <span class="icon">share</span><span>Share</span>
+              </button>
+              <button class="action-icon more-btn" type="button" aria-label="More actions" data-noop>
+                <span class="icon">more_horiz</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lb-desc">
+            <div class="lb-stats" id="lb-stats"></div>
+            <p class="lb-desc-text" id="lb-desc-text"></p>
+            <a class="lb-watch" id="lb-watch" href="#" target="_blank" rel="noopener">
+              Watch on YouTube <span class="icon">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="lb-rail">
+          <h3>Up next</h3>
+          <div class="related-list" id="lb-related"></div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
