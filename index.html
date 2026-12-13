@@ -130,53 +130,30 @@
 
         <div class="side-section">
           <h3 class="side-title">Subscriptions</h3>
-          <a class="side-channel" href="#" data-nav>
-            <span class="avatar avatar-xs" data-avatar="Rick Astley"></span>
-            <span class="side-label">Rick Astley</span>
-          </a>
-          <a class="side-channel" href="#" data-nav>
-            <span class="avatar avatar-xs" data-avatar="Ed Sheeran"></span>
-            <span class="side-label">Ed Sheeran</span>
-          </a>
-          <a class="side-channel" href="#" data-nav>
-            <span class="avatar avatar-xs" data-avatar="TED"></span>
-            <span class="side-label">TED</span>
-          </a>
-          <a class="side-channel" href="#" data-nav>
-            <span class="avatar avatar-xs" data-avatar="Kurzgesagt – In a Nutshell"></span>
-            <span class="side-label">Kurzgesagt</span>
-          </a>
-          <a class="side-channel" href="#" data-nav>
-            <span class="avatar avatar-xs" data-avatar="Blender"></span>
-            <span class="side-label">Blender</span>
-          </a>
-          <a class="side-channel" href="#" data-nav>
-            <span class="avatar avatar-xs" data-avatar="Google for Developers"></span>
-            <span class="side-label">Google for Developers</span>
-          </a>
+          <div id="side-subs"></div>
         </div>
 
         <hr class="side-rule">
 
         <div class="side-section">
           <h3 class="side-title">Explore</h3>
-          <a class="side-item" href="#" data-nav>
+          <a class="side-item" href="#" data-nav data-category-link="All">
             <span class="icon">local_fire_department</span><span class="side-label">Trending</span>
           </a>
-          <a class="side-item" href="#" data-nav>
+          <a class="side-item" href="#" data-nav data-category-link="Music">
             <span class="icon">music_note</span><span class="side-label">Music</span>
           </a>
-          <a class="side-item" href="#" data-nav>
+          <a class="side-item" href="#" data-nav data-category-link="Gaming">
             <span class="icon">sports_esports</span><span class="side-label">Gaming</span>
           </a>
-          <a class="side-item" href="#" data-nav>
-            <span class="icon">newspaper</span><span class="side-label">News</span>
-          </a>
-          <a class="side-item" href="#" data-nav>
+          <a class="side-item" href="#" data-nav data-category-link="Sports">
             <span class="icon">emoji_events</span><span class="side-label">Sports</span>
           </a>
-          <a class="side-item" href="#" data-nav>
-            <span class="icon">podcasts</span><span class="side-label">Podcasts</span>
+          <a class="side-item" href="#" data-nav data-category-link="Commentary">
+            <span class="icon">podcasts</span><span class="side-label">Commentary</span>
+          </a>
+          <a class="side-item" href="#" data-nav data-category-link="Science">
+            <span class="icon">science</span><span class="side-label">Science</span>
           </a>
         </div>
 
@@ -244,21 +221,31 @@
     </aside>
 
     <main class="content">
-      <div class="chips" id="chips" role="tablist" aria-label="Topics">
-        <button class="chip is-active" type="button" role="tab" aria-selected="true" data-category="All">All</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Music">Music</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Computer programming">Computer programming</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Animation">Animation</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Education">Education</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-category="Animals">Animals</button>
+      <div class="feed-head">
+        <div class="chips" id="chips" role="tablist" aria-label="Topics"></div>
+        <div class="view-tools" role="group" aria-label="Feed layout">
+          <button class="tool-btn" id="view-toggle" type="button" aria-pressed="false" title="Show category sections" aria-label="Show category sections">
+            <span class="icon">view_agenda</span>
+          </button>
+          <button class="tool-btn" id="layout-toggle" type="button" aria-pressed="false" title="Compact grid" aria-label="Compact grid">
+            <span class="icon">view_comfy</span>
+          </button>
+        </div>
       </div>
+
+      <div class="live-banner" id="live-banner" role="status" hidden></div>
 
       <div class="grid" id="grid"></div>
 
+      <div class="sections" id="sections" hidden></div>
+
       <div class="empty-state" id="empty-state" role="status" hidden>
         <span class="icon">search_off</span>
-        <h2>No videos found</h2>
-        <p>Try a different search or pick another topic.</p>
+        <h2 id="empty-title">No videos found</h2>
+        <p id="empty-text">Try a different search or pick another topic.</p>
+        <a class="empty-link" id="empty-link" href="#" target="_blank" rel="noopener" hidden>
+          Search YouTube <span class="icon">open_in_new</span>
+        </a>
       </div>
 
       <noscript>
@@ -352,6 +339,7 @@
     </div>
   </dialog>
 
+  <script src="videos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

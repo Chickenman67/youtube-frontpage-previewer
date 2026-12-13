@@ -1,241 +1,9 @@
 /* YouTube Frontpage Previewer — 100% static, no build step. */
 
-const VIDEOS = [
-  {
-    id: "dQw4w9WgXcQ",
-    title: "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
-    author: "Rick Astley",
-    views: "1.7B",
-    age: "16 years ago",
-    duration: "3:33",
-    category: "Music"
-  },
-  {
-    id: "9bZkp7q19f0",
-    title: "PSY - GANGNAM STYLE(강남스타일) M/V",
-    author: "officialpsy",
-    views: "5.4B",
-    age: "13 years ago",
-    duration: "4:13",
-    category: "Music"
-  },
-  {
-    id: "kJQP7kiw5Fk",
-    title: "Luis Fonsi - Despacito ft. Daddy Yankee",
-    author: "Luis Fonsi",
-    views: "8.9B",
-    age: "9 years ago",
-    duration: "4:42",
-    category: "Music"
-  },
-  {
-    id: "JGwWNGJdvx8",
-    title: "Ed Sheeran - Shape of You (Official Music Video)",
-    author: "Ed Sheeran",
-    views: "6.7B",
-    age: "9 years ago",
-    duration: "4:24",
-    category: "Music"
-  },
-  {
-    id: "OPf0YbXqDm0",
-    title: "Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars",
-    author: "Mark Ronson",
-    views: "5.6B",
-    age: "11 years ago",
-    duration: "4:31",
-    category: "Music"
-  },
-  {
-    id: "RgKAFK5djSk",
-    title: "Wiz Khalifa - See You Again ft. Charlie Puth [Official Video] Furious 7 Soundtrack",
-    author: "Wiz Khalifa Music",
-    views: "6.6B",
-    age: "10 years ago",
-    duration: "3:58",
-    category: "Music"
-  },
-  {
-    id: "fJ9rUzIMcZQ",
-    title: "Queen – Bohemian Rhapsody (Official Video Remastered)",
-    author: "Queen Official",
-    views: "1.9B",
-    age: "17 years ago",
-    duration: "6:00",
-    category: "Music"
-  },
-  {
-    id: "CevxZvSJLk8",
-    title: "Katy Perry - Roar",
-    author: "Katy Perry",
-    views: "4.1B",
-    age: "12 years ago",
-    duration: "4:30",
-    category: "Music"
-  },
-  {
-    id: "hT_nvWreIhg",
-    title: "OneRepublic - Counting Stars",
-    author: "OneRepublic",
-    views: "4.2B",
-    age: "12 years ago",
-    duration: "4:44",
-    category: "Music"
-  },
-  {
-    id: "60ItHLz5WEA",
-    title: "Alan Walker - Faded",
-    author: "Alan Walker",
-    views: "3.5B",
-    age: "10 years ago",
-    duration: "3:32",
-    category: "Music"
-  },
-  {
-    id: "kXYiU_JCYtU",
-    title: "Numb (Official Music Video) [4K UPGRADE] – Linkin Park",
-    author: "Linkin Park",
-    views: "2.3B",
-    age: "18 years ago",
-    duration: "3:07",
-    category: "Music"
-  },
-  {
-    id: "e-ORhEE9VVg",
-    title: "Taylor Swift - Blank Space",
-    author: "Taylor Swift",
-    views: "3.3B",
-    age: "10 years ago",
-    duration: "4:33",
-    category: "Music"
-  },
-  {
-    id: "4NRXx6U8ABQ",
-    title: "The Weeknd - Blinding Lights (Official Video)",
-    author: "The Weeknd",
-    views: "2.1B",
-    age: "6 years ago",
-    duration: "4:23",
-    category: "Music"
-  },
-  {
-    id: "YQHsXMglC9A",
-    title: "Adele - Hello (Official Music Video)",
-    author: "Adele",
-    views: "3.1B",
-    age: "10 years ago",
-    duration: "6:07",
-    category: "Music"
-  },
-  {
-    id: "2Vv-BfVoq4g",
-    title: "Ed Sheeran - Perfect (Official Music Video)",
-    author: "Ed Sheeran",
-    views: "3.9B",
-    age: "8 years ago",
-    duration: "4:39",
-    category: "Music"
-  },
-  {
-    id: "djV11Xbc914",
-    title: "a-ha - Take On Me (Official Video) [4K]",
-    author: "a-ha",
-    views: "1.9B",
-    age: "15 years ago",
-    duration: "3:49",
-    category: "Music"
-  },
-  {
-    id: "h6fcK_fRYaI",
-    title: "The Egg - A Short Story",
-    author: "Kurzgesagt – In a Nutshell",
-    views: "42M",
-    age: "7 years ago",
-    duration: "8:00",
-    category: "Animation"
-  },
-  {
-    id: "arj7oStGLkU",
-    title: "Inside the Mind of a Master Procrastinator | Tim Urban | TED",
-    author: "TED",
-    views: "74M",
-    age: "10 years ago",
-    duration: "14:04",
-    category: "Education"
-  },
-  {
-    id: "iG9CE55wbtY",
-    title: "Do schools kill creativity? | Sir Ken Robinson | TED",
-    author: "TED",
-    views: "25M",
-    age: "18 years ago",
-    duration: "19:24",
-    category: "Education"
-  },
-  {
-    id: "5MgBikgcWnY",
-    title: "The first 20 hours -- how to learn anything | Josh Kaufman | TEDxCSU",
-    author: "TEDx Talks",
-    views: "42M",
-    age: "13 years ago",
-    duration: "19:27",
-    category: "Education"
-  },
-  {
-    id: "aqz-KE-bpKQ",
-    title: "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
-    author: "Blender",
-    views: "34M",
-    age: "10 years ago",
-    duration: "10:34",
-    category: "Animation"
-  },
-  {
-    id: "eRsGyueVLvQ",
-    title: "Sintel - Open Movie by Blender Foundation",
-    author: "Blender",
-    views: "15M",
-    age: "15 years ago",
-    duration: "14:48",
-    category: "Animation"
-  },
-  {
-    id: "jNQXAC9IVRw",
-    title: "Me at the zoo",
-    author: "jawed",
-    views: "350M",
-    age: "20 years ago",
-    duration: "0:19",
-    category: "Animals"
-  },
-  {
-    id: "M7lc1UVf-VE",
-    title: "YouTube Developers Live: Embedded Web Player Customization",
-    author: "Google for Developers",
-    views: "1.4M",
-    age: "12 years ago",
-    duration: "33:41",
-    category: "Computer programming"
-  },
-  {
-    id: "TLkA0RELQ1g",
-    title: "Elephants Dream",
-    author: "Blender",
-    views: "8M",
-    age: "18 years ago",
-    duration: "10:53",
-    category: "Animation"
-  },
-  {
-    id: "8jPQjjsBbIc",
-    title: "How to stay calm when you know you'll be stressed | Daniel Levitin | TED",
-    author: "TED",
-    views: "8.7M",
-    age: "11 years ago",
-    duration: "12:21",
-    category: "Education"
-  }
-];
+const DATA = window.YT_PREVIEW_DATA || { videos: [], topics: [], channels: {}, featured: [] };
+const VIDEOS = Array.isArray(DATA.videos) ? DATA.videos : [];
+const TOPICS = Array.isArray(DATA.topics) ? DATA.topics : [];
+const AVATARS = DATA.channels || {};
 
 const AVATAR_PALETTE = [
   ["#b71c1c", "#ef5350"],
@@ -250,43 +18,38 @@ const AVATAR_PALETTE = [
   ["#e65100", "#ffa726"]
 ];
 
-const AVATARS = {
-  "Rick Astley": "assets/avatars/rick-astley.jpg",
-  "officialpsy": "assets/avatars/officialpsy.jpg",
-  "Luis Fonsi": "assets/avatars/luis-fonsi.jpg",
-  "Ed Sheeran": "assets/avatars/ed-sheeran.jpg",
-  "Mark Ronson": "assets/avatars/mark-ronson.jpg",
-  "Wiz Khalifa Music": "assets/avatars/wiz-khalifa-music.jpg",
-  "Queen Official": "assets/avatars/queen-official.jpg",
-  "Katy Perry": "assets/avatars/katy-perry.jpg",
-  "OneRepublic": "assets/avatars/onerepublic.jpg",
-  "Alan Walker": "assets/avatars/alan-walker.jpg",
-  "Linkin Park": "assets/avatars/linkin-park.jpg",
-  "Taylor Swift": "assets/avatars/taylor-swift.jpg",
-  "The Weeknd": "assets/avatars/the-weeknd.jpg",
-  "Adele": "assets/avatars/adele.jpg",
-  "a-ha": "assets/avatars/a-ha.jpg",
-  "Kurzgesagt – In a Nutshell": "assets/avatars/kurzgesagt.jpg",
-  "TED": "assets/avatars/ted.jpg",
-  "TEDx Talks": "assets/avatars/tedx-talks.jpg",
-  "Blender": "assets/avatars/blender.jpg",
-  "jawed": "assets/avatars/jawed.jpg",
-  "Google for Developers": "assets/avatars/google-for-developers.jpg"
-};
-
 const THUMB_STEPS = ["hq720", "sddefault", "hqdefault", "mqdefault"];
+
+/* Public Piped API mirrors (no key, CORS enabled). Tried in order. */
+const PIPED_INSTANCES = [
+  "https://api.piped.private.coffee",
+  "https://pipedapi.ducks.party"
+];
 
 const state = {
   userVideo: null,
   order: [],
   activeCategory: "All",
   query: "",
-  metaToken: 0
+  metaToken: 0,
+  view: "home",
+  live: null,
+  liveToken: 0,
+  badgeHidden: false,
+  forYouOrder: null,
+  forYouUserAt: 0
 };
 
 const grid = document.getElementById("grid");
+const sections = document.getElementById("sections");
 const chips = document.getElementById("chips");
 const emptyState = document.getElementById("empty-state");
+const emptyTitle = document.getElementById("empty-title");
+const emptyText = document.getElementById("empty-text");
+const emptyLink = document.getElementById("empty-link");
+const liveBanner = document.getElementById("live-banner");
+const viewToggle = document.getElementById("view-toggle");
+const layoutToggle = document.getElementById("layout-toggle");
 const previewForm = document.getElementById("preview-form");
 const previewInput = document.getElementById("video-url");
 const clearBtn = document.getElementById("clear-btn");
@@ -324,6 +87,22 @@ let toastTimer = null;
 let ytApiPromise = null;
 
 /* ---------- utilities ---------- */
+
+function readPref(key, fallback) {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writePref(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage may be unavailable in private mode */
+  }
+}
 
 function shuffle(list) {
   const array = list.slice();
@@ -373,24 +152,31 @@ function avatarGradient(name) {
   return `linear-gradient(135deg, ${colors[0]}, ${colors[1]})`;
 }
 
-function paintAvatar(element, name) {
-  const source = AVATARS[name];
+function avatarSource(name, explicit) {
+  return explicit || AVATARS[name] || "";
+}
 
-  if (source) {
-    element.textContent = "";
-    element.classList.add("has-photo");
-    element.style.background = `#272727 url("${source}") center / cover no-repeat`;
-    return;
-  }
+function avatarStyle(name, source) {
+  const gradient = avatarGradient(name || "YouTube");
+  if (!source) return `background:${gradient}`;
+  return `background:${gradient};background-image:url('${String(source).replace(/'/g, "%27")}');background-size:cover;background-position:center`;
+}
 
-  element.classList.remove("has-photo");
+function paintAvatar(element, name, explicit) {
+  const source = avatarSource(name, explicit);
   element.textContent = initialsFor(name);
-  element.style.background = avatarGradient(name || "YouTube");
+  element.style.backgroundColor = "#272727";
+  element.style.backgroundImage = source
+    ? `url("${String(source).replace(/"/g, "%22")}")`
+    : avatarGradient(name || "YouTube");
+  element.style.backgroundSize = "cover";
+  element.style.backgroundPosition = "center";
+  element.classList.toggle("has-photo", Boolean(source));
 }
 
 function paintStaticAvatars() {
   document.querySelectorAll("[data-avatar]").forEach((element) => {
-    paintAvatar(element, element.dataset.avatar);
+    paintAvatar(element, element.dataset.avatar, element.dataset.avatarSrc || "");
   });
 }
 
@@ -414,11 +200,29 @@ function formatDuration(totalSeconds) {
 }
 
 function formatCount(number) {
-  if (!Number.isFinite(number) || number <= 0) return "Like";
+  if (!Number.isFinite(number) || number <= 0) return "";
   if (number >= 1e9) return `${(number / 1e9).toFixed(1).replace(/\.0$/, "")}B`;
   if (number >= 1e6) return `${(number / 1e6).toFixed(1).replace(/\.0$/, "")}M`;
   if (number >= 1e3) return `${(number / 1e3).toFixed(1).replace(/\.0$/, "")}K`;
   return String(Math.round(number));
+}
+
+function relativeAge(timestamp) {
+  const diff = Date.now() - Number(timestamp);
+  if (!Number.isFinite(diff) || diff <= 0) return "Just now";
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} day${days === 1 ? "" : "s"} ago`;
+  const weeks = Math.floor(days / 7);
+  if (weeks < 5) return `${weeks} week${weeks === 1 ? "" : "s"} ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months} month${months === 1 ? "" : "s"} ago`;
+  const years = Math.floor(days / 365);
+  return `${years} year${years === 1 ? "" : "s"} ago`;
 }
 
 function likeLabel(video) {
@@ -426,7 +230,7 @@ function likeLabel(video) {
   const match = /^([\d.]+)([BMK])$/.exec(video.views || "");
   if (!match) return "Like";
   const multiplier = { B: 1e9, M: 1e6, K: 1e3 }[match[2]];
-  return formatCount(parseFloat(match[1]) * multiplier * 0.006);
+  return formatCount(parseFloat(match[1]) * multiplier * 0.006) || "Like";
 }
 
 function subscriberLabel(name) {
@@ -532,9 +336,9 @@ function wireThumbnails(root) {
   root.querySelectorAll(".thumb-img").forEach(attachThumbnail);
 }
 
-/* ---------- homepage rendering ---------- */
+/* ---------- cards ---------- */
 
-function cardMarkup(video, index) {
+function cardMarkup(video, index = 0) {
   const loading = Boolean(video.loading);
   const safeTitle = escapeHtml(video.title || "");
   const safeAuthor = escapeHtml(video.author || "");
@@ -544,6 +348,13 @@ function cardMarkup(video, index) {
 
   const badge = video.isUser
     ? '<span class="your-badge"><span class="dot"></span>Your preview</span>'
+    : "";
+
+  const dismiss = video.isUser
+    ? `<button class="badge-dismiss" type="button" data-hide-badge
+         aria-label="Hide the Your preview badge" title="Hide preview badge">
+         <span class="icon">close</span>
+       </button>`
     : "";
 
   const duration = !loading && video.duration
@@ -559,29 +370,52 @@ function cardMarkup(video, index) {
        <div class="card-stats">${escapeHtml(statsText(video))}</div>`;
 
   const avatarName = video.author || "YouTube";
-  const avatarStyle = avatarGradient(avatarName);
+  const source = avatarSource(avatarName, video.avatar);
+  const style = avatarStyle(avatarName, source);
   const avatarText = escapeHtml(initialsFor(avatarName));
 
   return `
-    <a class="card${video.isUser ? " is-user" : ""}${loading ? " is-loading" : ""}"
-       href="https://www.youtube.com/watch?v=${video.id}"
-       target="_blank" rel="noopener"
-       data-id="${video.id}"
-       aria-label="${escapeHtml(aria)}">
-      <div class="thumb">
-        <div class="thumb-fallback" aria-hidden="true"><span class="icon">play_arrow</span></div>
-        <img class="thumb-img" data-thumb-id="${video.id}" alt="" loading="${index < 6 ? "eager" : "lazy"}" decoding="async">
-        ${badge}
-        ${duration}
-      </div>
-      <div class="card-meta">
-        <span class="avatar" style="background:${avatarStyle}">${avatarText}</span>
-        <div class="meta-text">${meta}</div>
-      </div>
-    </a>`;
+    <div class="card-wrap${video.isUser ? " is-user" : ""}" data-card-id="${video.id}">
+      <a class="card${video.isUser ? " is-user" : ""}${loading ? " is-loading" : ""}"
+         href="https://www.youtube.com/watch?v=${video.id}"
+         target="_blank" rel="noopener"
+         data-id="${video.id}"
+         aria-label="${escapeHtml(aria)}">
+        <div class="thumb">
+          <div class="thumb-fallback" aria-hidden="true"><span class="icon">play_arrow</span></div>
+          <img class="thumb-img" data-thumb-id="${video.id}" alt="" loading="${index < 6 ? "eager" : "lazy"}" decoding="async">
+          ${badge}
+          ${duration}
+        </div>
+        <div class="card-meta">
+          <span class="avatar" style="${escapeHtml(style)}">${avatarText}</span>
+          <div class="meta-text">${meta}</div>
+        </div>
+      </a>
+      ${dismiss}
+    </div>`;
 }
 
-function visibleVideos() {
+function skeletonCard() {
+  return `
+    <div class="card-wrap" aria-hidden="true">
+      <div class="card is-loading">
+        <div class="thumb"><div class="thumb-fallback"></div></div>
+        <div class="card-meta">
+          <span class="avatar"></span>
+          <div class="meta-text">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line skeleton-title short"></div>
+            <div class="skeleton-line skeleton-meta"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- feed rendering ---------- */
+
+function localVideos() {
   const query = state.query.trim().toLowerCase();
 
   return state.order.filter((video) => {
@@ -594,33 +428,275 @@ function visibleVideos() {
   });
 }
 
-function renderGrid() {
-  const videos = visibleVideos();
-  grid.innerHTML = videos.map(cardMarkup).join("");
-  grid.hidden = videos.length === 0;
-  emptyState.hidden = videos.length > 0;
-  wireThumbnails(grid);
+function visibleVideos() {
+  const live = state.live;
+  if (live && live.query === state.query && !live.loading && !live.error) {
+    return live.videos;
+  }
+  return localVideos();
 }
 
 function renderChips() {
-  chips.querySelectorAll(".chip").forEach((chip) => {
-    const active = chip.dataset.category === state.activeCategory;
-    chip.classList.toggle("is-active", active);
-    chip.setAttribute("aria-selected", active ? "true" : "false");
+  const items = [{ label: "All" }, ...TOPICS.filter((topic) => topic && topic.label)];
+  chips.innerHTML = items.map((topic) => {
+    const active = topic.label === state.activeCategory;
+    return `<button class="chip${active ? " is-active" : ""}" type="button" role="tab"
+      aria-selected="${active ? "true" : "false"}"
+      data-category="${escapeHtml(topic.label)}">${escapeHtml(topic.label)}</button>`;
+  }).join("");
+}
+
+function renderLiveBanner() {
+  const live = state.live;
+  if (!live || state.view !== "home") {
+    liveBanner.hidden = true;
+    liveBanner.innerHTML = "";
+    return;
+  }
+
+  liveBanner.hidden = false;
+  const query = escapeHtml(live.query);
+
+  if (live.loading) {
+    liveBanner.innerHTML = `
+      <span class="icon is-spinning">progress_activity</span>
+      <span>Searching all of YouTube for <strong>${query}</strong>…</span>`;
+    return;
+  }
+
+  if (live.error) {
+    liveBanner.innerHTML = `
+      <span class="icon">cloud_off</span>
+      <span>Couldn't reach live YouTube search. Showing matches from this page.</span>
+      <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`;
+    return;
+  }
+
+  liveBanner.innerHTML = `
+    <span class="icon">public</span>
+    <span><strong>${live.videos.length}</strong> live results from YouTube for <strong>${query}</strong></span>
+    <button class="banner-btn" type="button" data-clear-live>Back to homepage</button>`;
+}
+
+function renderGrid() {
+  const videos = visibleVideos();
+  const loading = Boolean(state.live && state.live.loading && state.query);
+  const useSkeletons = loading && videos.length === 0;
+
+  grid.innerHTML = useSkeletons
+    ? Array.from({ length: 8 }, skeletonCard).join("")
+    : videos.map(cardMarkup).join("");
+
+  grid.hidden = state.view === "sections" || (videos.length === 0 && !useSkeletons);
+  emptyState.hidden = state.view === "sections" || videos.length > 0 || useSkeletons;
+
+  if (!emptyState.hidden) {
+    const query = state.query.trim();
+    emptyTitle.textContent = query ? `No videos found for “${query}”` : "No videos found";
+    emptyText.textContent = query
+      ? "Nothing matched on this page. Search all of YouTube instead."
+      : "Try a different search or pick another topic.";
+    emptyLink.hidden = !query;
+    if (query) {
+      emptyLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+    }
+  }
+
+  if (!useSkeletons) wireThumbnails(grid);
+}
+
+function shelfMarkup(title, videos, options = {}) {
+  if (!videos.length) return "";
+  const subtitle = options.subtitle
+    ? `<p class="shelf-sub">${escapeHtml(options.subtitle)}</p>`
+    : "";
+  const more = options.exploreCategory
+    ? `<button class="shelf-more" type="button" data-open-category="${escapeHtml(options.exploreCategory)}">
+         Explore <span class="icon">chevron_right</span>
+       </button>`
+    : "";
+
+  return `
+    <section class="shelf" data-shelf="${escapeHtml(title)}">
+      <div class="shelf-head">
+        <div>
+          <h2 class="shelf-title">${escapeHtml(title)}</h2>
+          ${subtitle}
+        </div>
+        ${more}
+      </div>
+      <div class="shelf-row" role="list">
+        ${videos.map((video, index) => cardMarkup(video, index)).join("")}
+      </div>
+    </section>`;
+}
+
+function forYouVideos() {
+  if (!state.forYouOrder) {
+    const ids = shuffle(
+      state.order.filter((video) => !video.isUser && !video.loading).map((video) => video.id)
+    ).slice(0, 14);
+    state.forYouOrder = ids;
+    state.forYouUserAt = Math.floor(Math.random() * (ids.length + 1));
+  }
+
+  const byId = new Map(state.order.map((video) => [video.id, video]));
+  const list = state.forYouOrder
+    .map((id) => byId.get(id))
+    .filter((video) => video && !video.loading);
+
+  const user = state.order.find((video) => video.isUser && !video.loading);
+  if (user) {
+    list.splice(Math.min(state.forYouUserAt, list.length), 0, user);
+  }
+  return list;
+}
+
+function renderSections() {
+  const shelves = [
+    shelfMarkup("For you", forYouVideos(), {
+      subtitle: "Fresh picks, shuffled for this visit"
+    })
+  ];
+
+  TOPICS.forEach((topic) => {
+    const list = state.order.filter(
+      (video) => video.category === topic.label && !video.loading
+    );
+    shelves.push(shelfMarkup(topic.label, list, { exploreCategory: topic.label }));
   });
+
+  sections.innerHTML = shelves.join("");
+  wireThumbnails(sections);
+}
+
+function applyView() {
+  const sectionsMode = state.view === "sections";
+
+  viewToggle.classList.toggle("is-active", sectionsMode);
+  viewToggle.setAttribute("aria-pressed", sectionsMode ? "true" : "false");
+  viewToggle.title = sectionsMode ? "Back to the main grid" : "Show category sections";
+  viewToggle.setAttribute("aria-label", viewToggle.title);
+  viewToggle.querySelector(".icon").textContent = sectionsMode ? "grid_view" : "view_agenda";
+
+  sections.hidden = !sectionsMode;
+  if (sectionsMode) {
+    grid.hidden = true;
+    emptyState.hidden = true;
+    renderSections();
+  } else {
+    renderGrid();
+  }
+
+  renderLiveBanner();
+}
+
+function renderFeed() {
+  renderChips();
+  applyView();
+}
+
+function scrollToShelf(category) {
+  if (category === "All") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const shelf = sections.querySelector(`[data-shelf="${category.replace(/["\\]/g, "\\$&")}"]`);
+  if (shelf) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    shelf.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
 }
 
 function findVideo(id) {
   return state.order.find((video) => video.id === id)
     || VIDEOS.find((video) => video.id === id)
+    || (state.live?.videos || []).find((video) => video.id === id)
     || null;
 }
 
 function scrollToUserCard() {
-  const card = grid.querySelector(".card.is-user");
+  const card = document.querySelector(".card.is-user");
   if (!card) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+}
+
+/* ---------- live YouTube search (Piped mirrors) ---------- */
+
+async function pipedRequest(path, timeout = 7000) {
+  for (const base of PIPED_INSTANCES) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(`${base}${path}`, {
+        signal: controller.signal,
+        referrerPolicy: "no-referrer"
+      });
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (data && (Array.isArray(data.items) || data.title)) return data;
+    } catch {
+      /* try the next mirror */
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+function toLiveVideo(item) {
+  if (!item || item.type !== "stream" || item.isShort) return null;
+
+  const match = /[?&]v=([A-Za-z0-9_-]{11})/.exec(item.url || "");
+  const id = match ? match[1] : "";
+  if (!id) return null;
+
+  const seconds = Number(item.duration) || 0;
+  if (seconds && (seconds < 60 || seconds > 7200)) return null;
+
+  return {
+    id,
+    title: item.title || "Untitled video",
+    author: item.uploaderName || "YouTube",
+    views: Number(item.views) > 0 ? formatCount(item.views) : "",
+    age: item.uploaded ? relativeAge(item.uploaded) : (item.uploadedDate || ""),
+    duration: formatDuration(seconds),
+    category: "Search",
+    avatar: item.uploaderAvatar || "",
+    live: true
+  };
+}
+
+async function fetchYouTubeSearch(query) {
+  const data = await pipedRequest(`/search?q=${encodeURIComponent(query)}&filter=videos`);
+  if (!data) return null;
+  return (data.items || []).map(toLiveVideo).filter(Boolean).slice(0, 20);
+}
+
+async function runLiveSearch(query) {
+  const token = state.liveToken + 1;
+  state.liveToken = token;
+  state.live = { query, videos: [], loading: true, error: false };
+  if (state.view !== "home") setView("home");
+  renderLiveBanner();
+  renderGrid();
+
+  const videos = await fetchYouTubeSearch(query);
+  if (token !== state.liveToken || state.query !== query) return;
+
+  if (!videos) {
+    state.live = { query, videos: [], loading: false, error: true };
+    renderLiveBanner();
+    renderGrid();
+    toast("Live YouTube search is unavailable. Try again later.");
+    return;
+  }
+
+  state.live = { query, videos, loading: false, error: false };
+  renderLiveBanner();
+  renderGrid();
+  if (!videos.length) toast(`YouTube returned no videos for “${query}”.`);
 }
 
 /* ---------- metadata ---------- */
@@ -777,19 +853,32 @@ function fetchIframeMetadata(id) {
   });
 }
 
+async function fetchPipedStream(id) {
+  const data = await pipedRequest(`/streams/${id}`, 6000);
+  if (!data || !data.title) return null;
+  return {
+    title: String(data.title),
+    author: data.uploader ? String(data.uploader) : "",
+    avatar: data.uploaderAvatar || "",
+    duration: Number(data.duration) > 0 ? formatDuration(Number(data.duration)) : ""
+  };
+}
+
 async function hydrateUserVideo(video, token) {
   const apply = (data) => {
     if (!data || token !== state.metaToken || state.userVideo !== video) return;
     if (data.title && !video.title) video.title = data.title;
     if (data.author && !video.author) video.author = data.author;
-    if (data.duration) video.duration = data.duration;
+    if (data.avatar && !video.avatar) video.avatar = data.avatar;
+    if (data.duration && !video.duration) video.duration = data.duration;
     if (video.title) video.loading = false;
-    renderGrid();
+    renderFeed();
   };
 
   await Promise.allSettled([
     fetchOembed(video.id).then(apply),
-    fetchIframeMetadata(video.id).then(apply)
+    fetchIframeMetadata(video.id).then(apply),
+    fetchPipedStream(video.id).then(apply)
   ]);
 
   if (token !== state.metaToken || state.userVideo !== video) return;
@@ -799,7 +888,7 @@ async function hydrateUserVideo(video, token) {
     video.author = "Your channel";
   }
   video.loading = false;
-  renderGrid();
+  renderFeed();
 }
 
 /* ---------- preview flow ---------- */
@@ -812,6 +901,13 @@ function setInvalid(message) {
   setTimeout(() => {
     previewForm.classList.remove("is-invalid");
   }, 2200);
+}
+
+function clearSearch() {
+  state.query = "";
+  state.live = null;
+  state.liveToken += 1;
+  searchInput.value = "";
 }
 
 function loadUserVideo(id) {
@@ -837,16 +933,15 @@ function loadUserVideo(id) {
   };
 
   state.userVideo = video;
-  state.query = "";
+  clearSearch();
   state.activeCategory = "All";
-  searchInput.value = "";
-  renderChips();
 
   state.order = shuffle(VIDEOS.filter((item) => item.id !== id));
   const insertAt = Math.floor(Math.random() * (state.order.length + 1));
   state.order.splice(insertAt, 0, video);
+  state.forYouOrder = null;
 
-  renderGrid();
+  renderFeed();
   clearBtn.hidden = false;
   previewInput.blur();
   toast("Your video was added to a random spot.");
@@ -893,14 +988,21 @@ clearBtn.addEventListener("click", () => {
   clearBtn.hidden = true;
   previewInput.value = "";
   state.order = shuffle(VIDEOS);
-  renderGrid();
+  state.forYouOrder = null;
+  renderFeed();
   toast("Removed your video from the homepage.");
 });
 
 shuffleBtn.addEventListener("click", () => {
   state.order = shuffle(state.order);
-  renderGrid();
-  toast("Shuffled the homepage.");
+  state.forYouOrder = null;
+  if (state.view === "sections") {
+    renderSections();
+    toast("Shuffled every section.");
+  } else {
+    renderGrid();
+    toast("Shuffled the homepage.");
+  }
 });
 
 hideBarBtn.addEventListener("click", () => {
@@ -921,34 +1023,124 @@ document.getElementById("mobile-preview").addEventListener("click", () => {
 chips.addEventListener("click", (event) => {
   const chip = event.target.closest(".chip");
   if (!chip) return;
+
   state.activeCategory = chip.dataset.category;
+  clearSearch();
   renderChips();
-  renderGrid();
+
+  if (state.view === "sections") {
+    scrollToShelf(state.activeCategory);
+  } else {
+    renderGrid();
+  }
+});
+
+sections.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-open-category]");
+  if (!button) return;
+  state.activeCategory = button.dataset.openCategory;
+  setView("home");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  state.query = searchInput.value.trim();
+  const query = searchInput.value.trim();
+  state.query = query;
+
+  if (!query) {
+    state.live = null;
+    state.liveToken += 1;
+    renderLiveBanner();
+    renderGrid();
+    return;
+  }
+
+  if (state.view !== "home") setView("home");
+  state.activeCategory = "All";
+  renderChips();
+  state.live = null;
   renderGrid();
+  runLiveSearch(query);
 });
 
 searchInput.addEventListener("input", () => {
   if (!searchInput.value.trim() && state.query) {
-    state.query = "";
+    clearSearch();
+    renderLiveBanner();
     renderGrid();
   }
 });
 
 searchInput.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    searchInput.value = "";
-    state.query = "";
+    clearSearch();
+    renderLiveBanner();
     renderGrid();
     searchInput.blur();
   }
 });
 
+liveBanner.addEventListener("click", (event) => {
+  if (!event.target.closest("[data-clear-live]")) return;
+  clearSearch();
+  renderLiveBanner();
+  renderGrid();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+viewToggle.addEventListener("click", () => {
+  setView(state.view === "sections" ? "home" : "sections");
+});
+
+layoutToggle.addEventListener("click", () => {
+  const compact = !document.body.classList.contains("layout-compact");
+  document.body.classList.toggle("layout-compact", compact);
+  writePref("ytp:layout", compact ? "compact" : "comfortable");
+  updateLayoutButton();
+  toast(compact ? "Compact grid: more videos per row." : "Comfortable grid: bigger thumbnails.");
+});
+
+function setView(view) {
+  state.view = view === "sections" ? "sections" : "home";
+  writePref("ytp:view", state.view);
+  applyView();
+}
+
+function updateLayoutButton() {
+  const compact = document.body.classList.contains("layout-compact");
+  layoutToggle.classList.toggle("is-active", compact);
+  layoutToggle.setAttribute("aria-pressed", compact ? "true" : "false");
+  layoutToggle.title = compact ? "Comfortable grid" : "Compact grid";
+  layoutToggle.setAttribute("aria-label", layoutToggle.title);
+  layoutToggle.querySelector(".icon").textContent = compact ? "view_comfy" : "view_module";
+}
+
 document.addEventListener("click", (event) => {
+  const dismiss = event.target.closest("[data-hide-badge]");
+  if (dismiss) {
+    event.preventDefault();
+    event.stopPropagation();
+    state.badgeHidden = true;
+    document.body.classList.add("badge-hidden");
+    toast("Preview badge hidden. Refresh to bring it back.");
+    return;
+  }
+
+  const categoryLink = event.target.closest("[data-category-link]");
+  if (categoryLink) {
+    event.preventDefault();
+    state.activeCategory = categoryLink.dataset.categoryLink;
+    state.query = "";
+    state.live = null;
+    state.liveToken += 1;
+    searchInput.value = "";
+    renderChips();
+    setView("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
   const navTarget = event.target.closest("a[data-nav]");
   if (navTarget) event.preventDefault();
 
@@ -1061,7 +1253,7 @@ function updateLightbox(video) {
 
   setPoster(video);
   lbTitle.textContent = video.title || "Your video";
-  paintAvatar(lbAvatar, video.author || "YouTube");
+  paintAvatar(lbAvatar, video.author || "YouTube", video.avatar || "");
   lbAuthor.textContent = video.author || "YouTube";
   lbSubs.textContent = video.isUser ? "Your channel" : subscriberLabel(video.author);
   lbStats.textContent = statsText(video);
@@ -1078,7 +1270,13 @@ function updateLightbox(video) {
   lbSubscribe.textContent = "Subscribe";
   lbLikeCount.textContent = likeLabel(video);
 
-  const pool = state.order.filter((item) => item.id !== video.id && !item.loading);
+  const seen = new Set([video.id]);
+  const pool = [...state.order, ...(state.live?.videos || [])].filter((item) => {
+    if (!item || item.loading || seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+
   const related = shuffle(pool).slice(0, 8);
   lbRelated.innerHTML = related.map(relatedMarkup).join("")
     || '<p class="related-meta">No more videos.</p>';
@@ -1187,7 +1385,35 @@ lbRelated.addEventListener("click", (event) => {
 
 /* ---------- boot ---------- */
 
+function renderSidebarSubs() {
+  const host = document.getElementById("side-subs");
+  if (!host) return;
+
+  const featured = Array.isArray(DATA.featured) ? DATA.featured.slice(0, 6) : [];
+  host.innerHTML = featured.map((channel) => `
+    <a class="side-channel" href="#" data-nav>
+      <span class="avatar avatar-xs" data-avatar="${escapeHtml(channel.name)}"
+        ${channel.avatar ? `data-avatar-src="${escapeHtml(channel.avatar)}"` : ""}></span>
+      <span class="side-label">${escapeHtml(channel.name)}</span>
+    </a>`).join("");
+}
+
+if (readPref("ytp:layout", "comfortable") === "compact") {
+  document.body.classList.add("layout-compact");
+}
+if (readPref("ytp:view", "home") === "sections") {
+  state.view = "sections";
+}
+
+renderSidebarSubs();
 paintStaticAvatars();
-state.order = shuffle(VIDEOS);
-renderChips();
-renderGrid();
+updateLayoutButton();
+
+if (!VIDEOS.length) {
+  emptyTitle.textContent = "Catalog failed to load";
+  emptyText.textContent = "videos.js is missing or still empty. Run tools/update_videos.py and reload.";
+  emptyState.hidden = false;
+} else {
+  state.order = shuffle(VIDEOS);
+  renderFeed();
+}

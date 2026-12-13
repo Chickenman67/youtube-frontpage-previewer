@@ -17,6 +17,11 @@
   --appbar-h: calc(var(--previewbar-h) + var(--masthead-h));
   --sidebar-w: 240px;
   --content-pad: 24px;
+  --cols: 3;
+}
+
+body.layout-compact {
+  --cols: 4;
 }
 
 * {
@@ -684,20 +689,56 @@ body.bar-hidden .show-bar {
   padding: 0 var(--content-pad) 56px;
 }
 
-.chips {
+.feed-head {
   position: sticky;
   top: var(--appbar-h);
   z-index: 60;
   display: flex;
+  align-items: center;
   gap: 12px;
   padding: 12px 0;
-  overflow-x: auto;
   background: var(--bg);
+}
+
+.chips {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 12px;
+  min-width: 0;
+  overflow-x: auto;
   scrollbar-width: none;
 }
 
 .chips::-webkit-scrollbar {
   display: none;
+}
+
+.view-tools {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding-left: 14px;
+  background: linear-gradient(90deg, rgba(15, 15, 15, 0), var(--bg) 38%);
+}
+
+.tool-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.tool-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.tool-btn.is-active {
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .chip {
@@ -728,10 +769,15 @@ body.bar-hidden .show-bar {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: 16px;
   row-gap: 40px;
   padding-top: 8px;
+}
+
+.card-wrap {
+  position: relative;
+  min-width: 0;
 }
 
 .card {
@@ -822,6 +868,44 @@ body.bar-hidden .show-bar {
   height: 6px;
   border-radius: 50%;
   background: var(--red);
+}
+
+.badge-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.badge-dismiss .icon {
+  font-size: 18px;
+}
+
+.card-wrap:hover .badge-dismiss,
+.badge-dismiss:focus-visible {
+  opacity: 1;
+}
+
+.badge-dismiss:hover {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+body.badge-hidden .your-badge,
+body.badge-hidden .badge-dismiss {
+  display: none;
+}
+
+body.badge-hidden .card.is-user .thumb {
+  box-shadow: none;
 }
 
 .card.is-user .thumb {
@@ -928,6 +1012,153 @@ body.bar-hidden .show-bar {
 .empty-state p {
   margin: 0;
   font-size: 14px;
+}
+
+.empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: #f1f1f1;
+  color: #0f0f0f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty-link:hover {
+  background: #d9d9d9;
+}
+
+.empty-link .icon {
+  font-size: 18px;
+}
+
+/* Live search banner */
+
+.live-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #171717;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.live-banner strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.live-banner .icon {
+  flex: 0 0 auto;
+  font-size: 20px;
+  color: var(--red);
+}
+
+.banner-btn {
+  flex: 0 0 auto;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--bg-hover);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.banner-btn:hover {
+  background: var(--bg-active);
+}
+
+.icon.is-spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Category sections */
+
+.sections {
+  padding-top: 4px;
+}
+
+.shelf {
+  margin-bottom: 36px;
+  scroll-margin-top: calc(var(--appbar-h) + 64px);
+}
+
+.shelf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.shelf-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.shelf-sub {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.shelf-more {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 0 8px 0 12px;
+  border-radius: 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.shelf-more:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.shelf-more .icon {
+  font-size: 18px;
+}
+
+.shelf-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 340px;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.shelf-row::-webkit-scrollbar {
+  display: none;
+}
+
+.shelf-row .card-wrap {
+  scroll-snap-align: start;
 }
 
 .noscript {
@@ -1425,8 +1656,16 @@ body.bar-hidden .show-bar {
 /* Responsive layout */
 
 @media (min-width: 1600px) {
-  .grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  :root {
+    --cols: 4;
+  }
+
+  body.layout-compact {
+    --cols: 5;
+  }
+
+  .shelf-row {
+    grid-auto-columns: 360px;
   }
 }
 
@@ -1441,8 +1680,12 @@ body.bar-hidden .show-bar {
 }
 
 @media (max-width: 1199px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  body.layout-compact {
+    --cols: 3;
+  }
+
+  .shelf-row {
+    grid-auto-columns: 300px;
   }
 
   .lb-layout {
@@ -1492,8 +1735,13 @@ body.bar-hidden .show-bar {
 }
 
 @media (max-width: 899px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  :root,
+  body.layout-compact {
+    --cols: 2;
+  }
+
+  #layout-toggle {
+    display: none;
   }
 
   .toast {
@@ -1693,6 +1941,15 @@ body.bar-hidden .show-bar {
     row-gap: 32px;
   }
 
+  .shelf-row {
+    grid-auto-columns: min(78vw, 300px);
+    gap: 12px;
+  }
+
+  .shelf-title {
+    font-size: 18px;
+  }
+
   .card-title {
     font-size: 15px;
     line-height: 21px;
@@ -1727,15 +1984,17 @@ body.bar-hidden .show-bar {
 }
 
 @media (max-width: 559px) {
+  :root,
+  body.layout-compact {
+    --cols: 1;
+  }
+
   .grid {
-    grid-template-columns: minmax(0, 1fr);
     row-gap: 28px;
   }
 
   .chips {
     gap: 8px;
-    margin: 0 -2px;
-    padding: 10px 2px;
   }
 
   .empty-state {
